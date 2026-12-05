@@ -6,11 +6,12 @@
 
 body {
     font-family: 'Poppins', sans-serif;
-    background: #f0f2f5;
+    background: linear-gradient(135deg, #e8eaf7 0%, #dbe0f4 100%);
     min-height: 100vh;
     display: flex;
     align-items: center;
     justify-content: center;
+    background-attachment: fixed;
 }
 
 .login-wrapper {
@@ -34,12 +35,12 @@ body {
 .brand-title {
     font-size: 2.2rem;
     font-weight: 700;
-    color: #1a1a2e;
+    color: #0a7d3e;
     letter-spacing: 2px;
 }
 
 .brand-accent {
-    color: #2f50ff;
+    color: #2f4cff;
 }
 
 .brand-subtitle {
@@ -74,8 +75,8 @@ body {
 }
 
 .form-control-custom:focus {
-    border-color: #2f50ff;
-    box-shadow: 0 0 0 3px rgba(47, 80, 255, 0.1);
+    border-color: #2f4cff;
+    box-shadow: 0 0 0 3px rgba(47, 76, 255, 0.1);
     background: #fff;
 }
 
@@ -94,7 +95,7 @@ body {
     right: 10px;
     background: none;
     border: none;
-    color: #2f50ff;
+    color: #2f4cff;
     font-size: 0.8rem;
     font-weight: 500;
     cursor: pointer;
@@ -118,7 +119,7 @@ body {
 .btn-login {
     width: 100%;
     padding: 14px;
-    background: linear-gradient(135deg, #2f50ff, #4a6aff);
+    background: linear-gradient(135deg, #2f4cff, #4a6aff);
     color: #fff;
     border: none;
     border-radius: 10px;
@@ -131,7 +132,7 @@ body {
 
 .btn-login:hover {
     transform: translateY(-1px);
-    box-shadow: 0 4px 16px rgba(47, 80, 255, 0.3);
+    box-shadow: 0 4px 16px rgba(47, 76, 255, 0.3);
 }
 
 .btn-login:active {
@@ -172,9 +173,9 @@ body {
     display: block;
     width: 100%;
     padding: 14px;
-    background: #fff;
-    color: #2f50ff;
-    border: 1.5px solid #2f50ff;
+    background: linear-gradient(135deg, #3d9a5f, #57b377);
+    color: #fff;
+    border: 1.5px solid #3d9a5f;
     border-radius: 10px;
     font-size: 1rem;
     font-weight: 600;
@@ -187,8 +188,8 @@ body {
 
 .btn-student-access:hover {
     transform: translateY(-1px);
-    box-shadow: 0 4px 16px rgba(47, 80, 255, 0.2);
-    background: rgba(47, 80, 255, 0.05);
+    box-shadow: 0 4px 16px rgba(61, 154, 95, 0.3);
+    background: linear-gradient(135deg, #368c56, #4ca86d);
 }
 
 .btn-student-access:active {
@@ -223,9 +224,9 @@ body {
     display: block;
     width: 100%;
     padding: 14px;
-    background: #fff;
-    color: #2f50ff;
-    border: 1.5px solid #2f50ff;
+    background: linear-gradient(135deg, #3d9a5f, #57b377);
+    color: #fff;
+    border: 1.5px solid #3d9a5f;
     border-radius: 10px;
     font-size: 1rem;
     font-weight: 600;
@@ -238,8 +239,8 @@ body {
 
 .btn-student-access:hover {
     transform: translateY(-1px);
-    box-shadow: 0 4px 16px rgba(47, 80, 255, 0.2);
-    background: rgba(47, 80, 255, 0.05);
+    box-shadow: 0 4px 16px rgba(61, 154, 95, 0.3);
+    background: linear-gradient(135deg, #368c56, #4ca86d);
 }
 
 .btn-student-access:active {

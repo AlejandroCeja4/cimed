@@ -13,6 +13,15 @@ if (!isset($_SESSION['loggedin']) || $_SESSION['loggedin'] !== true) {
 $userId = $_SESSION['user_id'] ?? null;
 $casoAccesoId = $_SESSION['caso_acceso_id'] ?? null;
 
+// Asegurar columna CO2 en signos_pacientes (SQLite)
+try {
+    $colsSignos = $db->query("PRAGMA table_info(signos_pacientes)")->fetchAll(PDO::FETCH_ASSOC);
+    $colNamesSignos = array_column($colsSignos, 'name');
+    if (!in_array('CO2', $colNamesSignos)) {
+        $db->exec("ALTER TABLE signos_pacientes ADD COLUMN CO2 INTEGER DEFAULT 38");
+    }
+} catch (Exception $e) {}
+
 if ($_SERVER['REQUEST_METHOD'] === 'GET') {
     if (isset($_GET['activo']) && $_GET['activo'] == '1') {
         if ($userId) {
@@ -184,14 +193,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             if ($signos) {
                 $fr = intval($signos['FR'] ?? 0);
                 $fc = intval($signos['FC'] ?? 0);
+                $co2 = isset($signos['CO2']) ? intval($signos['CO2']) : 38;
                 $ta = trim($signos['TA'] ?? '');
                 $temp = floatval($signos['Temperatura'] ?? 0);
                 $sat = intval($signos['SAT'] ?? 0);
                 $glucosa = intval($signos['glucosa'] ?? 0);
-                $ritmo = trim($signos['ritmo'] ?? 'sinusal_normal');
+                $ritmo = trim($signos['ritmo'] ?? 'sinusal');
 
-                $stmt = $db->prepare("INSERT INTO signos_pacientes (FR, FC, TA, Temperatura, SAT, glucosa, ritmo, id_paciente) VALUES (?, ?, ?, ?, ?, ?, ?, ?)");
-                $stmt->execute([$fr, $fc, $ta, $temp, $sat, $glucosa, $ritmo, $pacienteId]);
+                $stmt = $db->prepare("INSERT INTO signos_pacientes (FR, FC, CO2, TA, Temperatura, SAT, glucosa, ritmo, id_paciente) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)");
+                $stmt->execute([$fr, $fc, $co2, $ta, $temp, $sat, $glucosa, $ritmo, $pacienteId]);
             }
         }
 
@@ -275,14 +285,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'PUT') {
             if ($signos) {
                 $fr = intval($signos['FR'] ?? 0);
                 $fc = intval($signos['FC'] ?? 0);
+                $co2 = isset($signos['CO2']) ? intval($signos['CO2']) : 38;
                 $ta = trim($signos['TA'] ?? '');
                 $temp = floatval($signos['Temperatura'] ?? 0);
                 $sat = intval($signos['SAT'] ?? 0);
                 $glucosa = intval($signos['glucosa'] ?? 0);
-                $ritmo = trim($signos['ritmo'] ?? 'sinusal_normal');
+                $ritmo = trim($signos['ritmo'] ?? 'sinusal');
 
-                $stmt = $db->prepare("INSERT INTO signos_pacientes (FR, FC, TA, Temperatura, SAT, glucosa, ritmo, id_paciente) VALUES (?, ?, ?, ?, ?, ?, ?, ?)");
-                $stmt->execute([$fr, $fc, $ta, $temp, $sat, $glucosa, $ritmo, $pacienteId]);
+                $stmt = $db->prepare("INSERT INTO signos_pacientes (FR, FC, CO2, TA, Temperatura, SAT, glucosa, ritmo, id_paciente) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)");
+                $stmt->execute([$fr, $fc, $co2, $ta, $temp, $sat, $glucosa, $ritmo, $pacienteId]);
             }
         }
 

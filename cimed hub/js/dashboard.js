@@ -247,6 +247,7 @@ $(document).ready(function () {
                 html += '<div class="case-actions">';
                 html += '<a href="detalle.php?id=' + c.id + '" class="btn-case-detail">Ver Detalle</a>';
                 html += '<button class="btn-case-toggle" data-toggle-case="' + c.id + '" data-active="' + (isActive ? '1' : '0') + '" title="' + (isActive ? 'Desactivar' : 'Activar') + ' caso">' + (isActive ? 'Desactivar' : 'Activar') + '</button>';
+                html += '<button class="btn-case-eval" data-eval-case="' + c.id + '" data-eval-name="' + escapeHtml(c.nombre) + '" title="Evaluaciones del caso"><i class="bi bi-clipboard-check"></i> Evaluar</button>';
                 html += '<button class="btn-icon btn-icon-edit" data-edit-case="' + c.id + '" title="Editar" style="margin-left:auto;">' + ICON_EDIT + '</button>';
                 html += '<button class="btn-icon btn-icon-delete" data-delete-case="' + c.id + '" title="Eliminar">' + ICON_DELETE + '</button>';
                 html += '</div></div>';
@@ -255,6 +256,15 @@ $(document).ready(function () {
         }
 
         $content.html(html);
+
+        $('[data-eval-case]').on('click', function (e) {
+            e.stopPropagation();
+            var cId = $(this).data('eval-case');
+            var cName = $(this).data('eval-name');
+            if (typeof window.abrirModalEvaluaciones === 'function') {
+                window.abrirModalEvaluaciones(cId, cName);
+            }
+        });
 
         $('.folder-card').on('click', function (e) {
             if ($(e.target).closest('.btn-icon').length) return;
@@ -410,22 +420,8 @@ $(document).ready(function () {
             clearCasePatientFields();
         }
 
-        if (signos) {
-            $('#caseSFR').val(signos.FR || '');
-            $('#caseSFC').val(signos.FC || '');
-            $('#caseSTA').val(signos.TA || '');
-            $('#caseSTemp').val(signos.Temperatura || '');
-            $('#caseSSAT').val(signos.SAT || '');
-            $('#caseSGlucosa').val(signos.glucosa || '');
-            $('#caseSRitmo').val(signos.ritmo || 'sinusal_normal');
-        } else {
-            $('#caseSFR').val('');
-            $('#caseSFC').val('');
-            $('#caseSTA').val('');
-            $('#caseSTemp').val('');
-            $('#caseSSAT').val('');
-            $('#caseSGlucosa').val('');
-            $('#caseSRitmo').val('sinusal_normal');
+        if (window.VitalsControls) {
+            window.VitalsControls.loadVitals(signos || {}, editingCaseId || (caso ? caso.id : 0));
         }
 
         $('#caseNotasClinicas').val(caso.notas_clinicas || '');
@@ -607,13 +603,9 @@ $(document).ready(function () {
         $('#caseMotivo').val('');
         $('#caseDesc').val('');
         clearCasePatientFields();
-        $('#caseSFR').val('');
-        $('#caseSFC').val('');
-        $('#caseSTA').val('');
-        $('#caseSTemp').val('');
-        $('#caseSSAT').val('');
-        $('#caseSGlucosa').val('');
-        $('#caseSRitmo').val('sinusal_normal');
+        if (window.VitalsControls) {
+            window.VitalsControls.resetDefaults();
+        }
         $('#caseNotasClinicas').val('');
         $('#caseFeedback').html('');
         $('#modalCase').addClass('active');
@@ -702,14 +694,8 @@ $(document).ready(function () {
                 contacto_emergencia_nombre: $('#casePacEmergNombre').val().trim(),
                 contacto_emergencia_telefono: $('#casePacEmergTel').val().trim()
             },
-            signos: {
-                FR: parseInt($('#caseSFR').val()) || 0,
-                FC: parseInt($('#caseSFC').val()) || 0,
-                TA: $('#caseSTA').val().trim(),
-                Temperatura: parseFloat($('#caseSTemp').val()) || 0,
-                SAT: parseInt($('#caseSSAT').val()) || 0,
-                glucosa: parseInt($('#caseSGlucosa').val()) || 0,
-                ritmo: $('#caseSRitmo').val()
+            signos: window.VitalsControls ? window.VitalsControls.getVitals() : {
+                FR: 16, FC: 75, CO2: 38, TA: '120/80', Temperatura: 37.0, SAT: 98, ritmo: 'sinusal'
             }
         };
 

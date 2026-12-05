@@ -12,8 +12,11 @@ if (!isset($_SESSION['loggedin']) || $_SESSION['loggedin'] !== true) {
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>CIMED 2.0 - Panel de Administración</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet" />
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
-    <link href="css/dashboard.css" rel="stylesheet"/>
+    <link href="css/dashboard.css?v=<?= time() ?>" rel="stylesheet"/>
+    <link href="css/vitals-controls.css?v=<?= time() ?>" rel="stylesheet"/>
+    <link href="css/evaluaciones.css?v=<?= time() ?>" rel="stylesheet"/>
 </head>
 <body>
     <div class="app-layout">
@@ -229,71 +232,9 @@ if (!isset($_SESSION['loggedin']) || $_SESSION['loggedin'] !== true) {
                     </div>
                 </div>
 
-                <!-- Sección: Signos Vitales -->
+                <!-- Sección: Signos Vitales (Panel en tiempo real CIMED) -->
                 <div class="case-section">
-                    <h4 class="case-section-title">Signos Vitales</h4>
-                    <div class="form-row">
-                        <div class="form-col form-col-3">
-                            <div class="form-group">
-                                <label class="form-label-custom">FR (rpm)</label>
-                                <input type="number" id="caseSFR" class="form-control-custom" placeholder="16" />
-                            </div>
-                        </div>
-                        <div class="form-col form-col-3">
-                            <div class="form-group">
-                                <label class="form-label-custom">FC (lpm)</label>
-                                <input type="number" id="caseSFC" class="form-control-custom" placeholder="72" />
-                            </div>
-                        </div>
-                        <div class="form-col form-col-3">
-                            <div class="form-group">
-                                <label class="form-label-custom">TA (mmHg)</label>
-                                <input type="text" id="caseSTA" class="form-control-custom" placeholder="120/80" />
-                            </div>
-                        </div>
-                        <div class="form-col form-col-3">
-                            <div class="form-group">
-                                <label class="form-label-custom">Temp (°C)</label>
-                                <input type="number" step="0.1" id="caseSTemp" class="form-control-custom" placeholder="36.5" />
-                            </div>
-                        </div>
-                    </div>
-                    <div class="form-row">
-                        <div class="form-col form-col-4">
-                            <div class="form-group">
-                                <label class="form-label-custom">SatO2 (%)</label>
-                                <input type="number" id="caseSSAT" class="form-control-custom" placeholder="98" />
-                            </div>
-                        </div>
-                        <div class="form-col form-col-4">
-                            <div class="form-group">
-                                <label class="form-label-custom">Glucosa (mg/dL)</label>
-                                <input type="number" id="caseSGlucosa" class="form-control-custom" placeholder="100" />
-                            </div>
-                        </div>
-                        <div class="form-col form-col-4">
-                            <div class="form-group">
-                                <label class="form-label-custom">Ritmo cardíaco</label>
-                                <select id="caseSRitmo" class="form-control-custom">
-                                    <option value="sinusal_normal">Sinusal normal</option>
-                                    <option value="taquicardia_sinusal">Taquicardia sinusal</option>
-                                    <option value="bradicardia_sinusal">Bradicardia sinusal</option>
-                                    <option value="taquicardia_supraventricular">Taquicardia supraventricular</option>
-                                    <option value="fibrilacion_auricular">Fibrilación auricular</option>
-                                    <option value="flutter_auricular">Flutter auricular</option>
-                                    <option value="taquicardia_ventricular">Taquicardia ventricular</option>
-                                    <option value="fibrilacion_ventricular">Fibrilación ventricular</option>
-                                    <option value="asistole">Asistole</option>
-                                    <option value="disociacion_av">Disociación AV</option>
-                                    <option value="extrasistoles">Extrasístoles</option>
-                                    <option value="st_elevacion">Elevación del ST</option>
-                                    <option value="st_depresion">Depresión del ST</option>
-                                    <option value="bloqueo_rama_izq">Bloqueo de rama izquierda</option>
-                                    <option value="bloqueo_rama_der">Bloqueo de rama derecha</option>
-                                </select>
-                            </div>
-                        </div>
-                    </div>
+                    <?php include __DIR__ . '/components/vitals_controls.php'; ?>
                 </div>
 
                 <!-- Sección: Notas clínicas -->
@@ -351,8 +292,12 @@ if (!isset($_SESSION['loggedin']) || $_SESSION['loggedin'] !== true) {
         </div>
     </div>
 
+    <?php include __DIR__ . '/components/evaluaciones_modal.php'; ?>
+
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="js/dashboard.js"></script>
+    <script src="js/vitals-controls.js?v=<?= time() ?>"></script>
+    <script src="js/evaluaciones.js?v=<?= time() ?>"></script>
+    <script src="js/dashboard.js?v=<?= time() ?>"></script>
 </body>
 </html>

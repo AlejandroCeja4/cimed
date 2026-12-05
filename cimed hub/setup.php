@@ -34,6 +34,7 @@ if (file_exists($dbPath)) {
 
         $newSignosCols = [
             'glucosa' => 'INTEGER',
+            'CO2' => 'INTEGER DEFAULT 38',
         ];
 
         foreach ($newSignosCols as $col => $type) {
@@ -87,6 +88,38 @@ if (file_exists($dbPath)) {
         if (!in_array('clave_acceso', $colNamesCasos2)) {
             $db->exec("ALTER TABLE casos ADD COLUMN clave_acceso TEXT");
             echo "  Columna agregada a casos: clave_acceso\n";
+        }
+
+        // Migracion: crear tablas de evaluaciones si no existen
+        if (!in_array('evaluaciones', $tableNames)) {
+            $db->exec("
+                CREATE TABLE evaluaciones (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    id_caso INTEGER NOT NULL,
+                    subgrupo TEXT NOT NULL,
+                    equipo TEXT NOT NULL,
+                    nota_final REAL NOT NULL DEFAULT 0.00,
+                    debriefing INTEGER NOT NULL DEFAULT 0,
+                    fortalezas TEXT DEFAULT NULL,
+                    debilidades TEXT DEFAULT NULL,
+                    puntajes_rubrica TEXT DEFAULT NULL,
+                    fecha_creacion TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                    FOREIGN KEY (id_caso) REFERENCES casos(id) ON DELETE CASCADE
+                )
+            ");
+            echo "  Tabla creada: evaluaciones\n";
+        }
+
+        if (!in_array('integrantes_evaluacion', $tableNames)) {
+            $db->exec("
+                CREATE TABLE integrantes_evaluacion (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    id_evaluacion INTEGER NOT NULL,
+                    nombre_alumno TEXT NOT NULL,
+                    FOREIGN KEY (id_evaluacion) REFERENCES evaluaciones(id) ON DELETE CASCADE
+                )
+            ");
+            echo "  Tabla creada: integrantes_evaluacion\n";
         }
 
         echo "Migraciones completadas.\n";
