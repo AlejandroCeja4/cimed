@@ -17,70 +17,50 @@ $mode = isset($_GET['mode']) ? $_GET['mode'] : 'student';
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
             font-family: 'Poppins', sans-serif;
-            background: #0a0a0f;
+            background: linear-gradient(135deg, #e8eaf7 0%, #dbe0f4 100%);
+            background-attachment: fixed;
             min-height: 100vh;
             display: flex;
             align-items: center;
             justify-content: center;
-            color: #fff;
+            color: #1a1a1a;
         }
         .access-container {
-            background: #141428;
+            background: #fff;
             padding: 48px 40px;
             border-radius: 20px;
             width: 100%;
             max-width: 420px;
-            box-shadow: 0 8px 40px rgba(0, 0, 0, 0.4);
+            box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
         }
-        .access-brand {
-            text-align: center;
-            margin-bottom: 32px;
-        }
-        .access-brand h1 {
-            font-size: 2.4rem;
-            font-weight: 700;
-            color: #fff;
-        }
-        .access-brand h1 span {
-            color: #4a6aff;
-        }
-        .access-brand p {
-            color: #8888aa;
-            font-size: 0.9rem;
-            margin-top: 8px;
-        }
-        .form-group {
-            margin-bottom: 20px;
-        }
-        .form-label {
-            display: block;
-            font-size: 0.85rem;
-            font-weight: 500;
-            color: #aaa;
-            margin-bottom: 8px;
-        }
+        .access-brand { text-align: center; margin-bottom: 32px; }
+        .access-brand h1 { font-size: 2.4rem; font-weight: 700; color: #0a7d3e; letter-spacing: 2px; }
+        .access-brand h1 span { color: #2f4cff; }
+        .access-brand p { color: #888; font-size: 0.9rem; margin-top: 8px; }
+        .form-group { margin-bottom: 20px; }
+        .form-label { display: block; font-size: 0.85rem; font-weight: 500; color: #555; margin-bottom: 8px; }
         .form-input {
             width: 100%;
             padding: 14px 16px;
-            background: #0a0a0f;
-            border: 1.5px solid #2a2a4a;
+            background: #fafafa;
+            border: 1.5px solid #ddd;
             border-radius: 10px;
-            color: #fff;
+            color: #1a1a1a;
             font-size: 1rem;
             font-family: 'Poppins', sans-serif;
             outline: none;
-            transition: border-color 0.2s;
+            transition: border-color 0.2s, box-shadow 0.2s;
         }
         .form-input:focus {
-            border-color: #4a6aff;
+            border-color: #2f4cff;
+            box-shadow: 0 0 0 3px rgba(47, 76, 255, 0.1);
+            background: #fff;
         }
-        .form-input::placeholder {
-            color: #555;
-        }
+        .form-input::placeholder { color: #aaa; }
         .btn-primary {
             width: 100%;
             padding: 16px;
-            background: #4a6aff;
+            background: linear-gradient(135deg, #2a4bff, #3d5cff);
             color: #fff;
             border: none;
             border-radius: 10px;
@@ -88,67 +68,51 @@ $mode = isset($_GET['mode']) ? $_GET['mode'] : 'student';
             font-weight: 600;
             font-family: 'Poppins', sans-serif;
             cursor: pointer;
-            transition: background 0.2s, transform 0.15s;
+            transition: box-shadow 0.2s, transform 0.15s;
             text-decoration: none;
             display: block;
             text-align: center;
         }
-        .btn-primary:hover {
-            background: #3a5aef;
-            transform: translateY(-1px);
-        }
-        .btn-primary:disabled {
-            background: #555;
-            cursor: not-allowed;
-            transform: none;
-        }
+        #btnStudentAccess { background: linear-gradient(135deg, #3d9a5f, #57b377); }
+        .btn-primary:hover { box-shadow: 0 4px 16px rgba(47, 76, 255, 0.3); transform: translateY(-1px); }
+        #btnStudentAccess:hover { box-shadow: 0 4px 16px rgba(61, 154, 95, 0.3); }
+        .btn-primary:disabled { opacity: 0.7; cursor: not-allowed; transform: none; box-shadow: none; }
         .btn-link {
             display: block;
             text-align: center;
             margin-top: 20px;
-            color: #8888aa;
+            color: #888;
             text-decoration: none;
             font-size: 0.9rem;
             transition: color 0.2s;
         }
-        .btn-link:hover {
-            color: #4a6aff;
-        }
+        .btn-link:hover { color: #2f4cff; }
         .error-msg {
-            background: rgba(220, 53, 69, 0.15);
-            color: #ff6b6b;
+            background: #fff0f0;
+            color: #dc3545;
             padding: 12px 14px;
             border-radius: 10px;
             font-size: 0.85rem;
             margin-bottom: 20px;
             display: none;
-            border: 1px solid rgba(220, 53, 69, 0.3);
+            border: 1px solid #fdd;
         }
         .view { display: none; }
         .view.active { display: block; }
-
-        .password-wrapper {
-            position: relative;
-            display: flex;
-            align-items: center;
-        }
-        .password-wrapper .form-input {
-            padding-right: 70px;
-        }
+        .password-wrapper { position: relative; display: flex; align-items: center; }
+        .password-wrapper .form-input { padding-right: 70px; }
         .btn-toggle-pass {
             position: absolute;
             right: 12px;
             background: none;
             border: none;
-            color: #4a6aff;
+            color: #2f4cff;
             font-size: 0.8rem;
             font-weight: 500;
             cursor: pointer;
             font-family: 'Poppins', sans-serif;
         }
-        .btn-toggle-pass:hover {
-            color: #3a5aef;
-        }
+        .btn-toggle-pass:hover { color: #1f3be0; }
     </style>
 </head>
 <body>
