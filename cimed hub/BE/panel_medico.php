@@ -13,12 +13,30 @@ if (!isset($_SESSION['loggedin']) || $_SESSION['loggedin'] !== true) {
 $userId = $_SESSION['user_id'] ?? null;
 $casoAccesoId = $_SESSION['caso_acceso_id'] ?? null;
 
+// Asegurar columna CO2 en signos_pacientes (SQLite)
+try {
+    $colsSignos = $db->query("PRAGMA table_info(signos_pacientes)")->fetchAll(PDO::FETCH_ASSOC);
+    $colNamesSignos = array_column($colsSignos, 'name');
+    if (!in_array('CO2', $colNamesSignos)) {
+        $db->exec("ALTER TABLE signos_pacientes ADD COLUMN CO2 INTEGER DEFAULT 38");
+    }
+} catch (Exception $e) {}
+
 if ($_SERVER['REQUEST_METHOD'] === 'GET') {
     if (isset($_GET['caso_id'])) {
         $caseId = intval($_GET['caso_id']);
 
+        if ($caseId <= 0 && $userId) {
+            $stmtAct = $db->prepare("SELECT id FROM casos WHERE id_usuario_creador = ? AND visibilidad = 1 LIMIT 1");
+            $stmtAct->execute([$userId]);
+            $rowAct = $stmtAct->fetch();
+            if ($rowAct) {
+                $caseId = intval($rowAct['id']);
+            }
+        }
+
         if ($userId) {
-            $stmt = $db->prepare("SELECT id, nombre, descripcion, motivo_consulta, notas_clinicas, visibilidad, strftime('%d/%m/%Y %H:%M', fecha_actualizacion) as fecha FROM casos WHERE id = ? AND id_usuario_creador = ? AND visibilidad = 1");
+            $stmt = $db->prepare("SELECT id, nombre, descripcion, motivo_consulta, notas_clinicas, visibilidad, strftime('%d/%m/%Y %H:%M', fecha_actualizacion) as fecha FROM casos WHERE id = ? AND id_usuario_creador = ?");
             $stmt->execute([$caseId, $userId]);
         } else if ($casoAccesoId) {
             $stmt = $db->prepare("SELECT id, nombre, descripcion, motivo_consulta, notas_clinicas, visibilidad, strftime('%d/%m/%Y %H:%M', fecha_actualizacion) as fecha FROM casos WHERE id = ? AND id = ?");
@@ -44,6 +62,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET') {
             $stmt = $db->prepare("SELECT * FROM signos_pacientes WHERE id_paciente = ?");
             $stmt->execute([$paciente['id']]);
             $signos = $stmt->fetch();
+            if ($signos && (!isset($signos['CO2']) || $signos['CO2'] === null)) {
+                $signos['CO2'] = 38;
+            }
         }
 
         $stmt = $db->prepare("SELECT id, nombre, ruta FROM archivos WHERE id_caso = ?");
